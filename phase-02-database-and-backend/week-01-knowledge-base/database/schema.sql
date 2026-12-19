@@ -1,7 +1,6 @@
--- ============================================================
+
 -- Knowledge Base / Support Docs API - Schema (PostgreSQL)
 -- Run on a fresh database:  psql -d knowledge_base -f database/schema.sql
--- ============================================================
 
 DROP TABLE IF EXISTS document_tags CASCADE;
 DROP TABLE IF EXISTS documents     CASCADE;
@@ -9,10 +8,7 @@ DROP TABLE IF EXISTS tags          CASCADE;
 DROP TABLE IF EXISTS categories    CASCADE;
 DROP TABLE IF EXISTS users         CASCADE;
 DROP FUNCTION IF EXISTS set_updated_at() CASCADE;
-
--- ------------------------------------------------------------
 -- users: people who write documents
--- ------------------------------------------------------------
 CREATE TABLE users (
     id         SERIAL       PRIMARY KEY,
     username   VARCHAR(50)  NOT NULL UNIQUE,
@@ -26,9 +22,8 @@ CREATE TABLE users (
     CONSTRAINT users_email_check CHECK (email LIKE '%_@_%._%')
 );
 
--- ------------------------------------------------------------
 -- categories: one category per document (1 category -> many documents)
--- ------------------------------------------------------------
+
 CREATE TABLE categories (
     id          SERIAL       PRIMARY KEY,
     name        VARCHAR(100) NOT NULL UNIQUE,
@@ -38,9 +33,8 @@ CREATE TABLE categories (
     CONSTRAINT categories_name_not_blank CHECK (length(trim(name)) > 0)
 );
 
--- ------------------------------------------------------------
 -- tags: free-form labels
--- ------------------------------------------------------------
+
 CREATE TABLE tags (
     id         SERIAL      PRIMARY KEY,
     name       VARCHAR(50) NOT NULL UNIQUE,
@@ -48,12 +42,10 @@ CREATE TABLE tags (
     CONSTRAINT tags_name_not_blank CHECK (length(trim(name)) > 0)
 );
 
--- ------------------------------------------------------------
 -- documents: the knowledge base articles
 -- author_id   -> users.id       (1 user     -> many documents)
 -- category_id -> categories.id  (1 category -> many documents)
--- deleted_at: soft delete (NULL = active)
--- ------------------------------------------------------------
+-- deleted_at: soft delete (NULL = active
 CREATE TABLE documents (
     id          SERIAL       PRIMARY KEY,
     title       VARCHAR(200) NOT NULL,
@@ -75,10 +67,9 @@ CREATE TABLE documents (
     CONSTRAINT documents_unique_title_per_author UNIQUE (author_id, title)
 );
 
--- ------------------------------------------------------------
 -- document_tags: junction table (documents <-> tags, many-to-many)
 -- Composite PK prevents tagging the same document with the same tag twice.
--- ------------------------------------------------------------
+
 CREATE TABLE document_tags (
     document_id INTEGER   NOT NULL,
     tag_id      INTEGER   NOT NULL,
@@ -89,10 +80,7 @@ CREATE TABLE document_tags (
     CONSTRAINT document_tags_tag_fk
         FOREIGN KEY (tag_id)      REFERENCES tags(id)      ON DELETE CASCADE
 );
-
--- ------------------------------------------------------------
 -- Stretch task 2: trigger that keeps updated_at current
--- ------------------------------------------------------------
 CREATE FUNCTION set_updated_at() RETURNS TRIGGER AS $$
 BEGIN
     NEW.updated_at = CURRENT_TIMESTAMP;

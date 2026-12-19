@@ -1,14 +1,13 @@
--- ============================================================
+
 -- Knowledge Base / Support Docs API - Sample data
 -- Run after schema.sql:  psql -d knowledge_base -f database/seed.sql
 -- 6 users, 7 categories, 12 tags, 24 documents, 60 document-tag links
--- ============================================================
+-- ====================
 
 BEGIN;
 
--- ------------------------------------------------------------
 -- Users (ids 1-6)
--- ------------------------------------------------------------
+
 INSERT INTO users (username, email, full_name, role, is_active) VALUES
     ('amina_k',  'amina.kebede@akibatech.dev',  'Amina Kebede',  'admin',  TRUE),
     ('daniel_t', 'daniel.tesfaye@akibatech.dev', 'Daniel Tesfaye', 'editor', TRUE),
@@ -17,9 +16,9 @@ INSERT INTO users (username, email, full_name, role, is_active) VALUES
     ('liya_g',   'liya.girma@akibatech.dev',     'Liya Girma',     'author', TRUE),
     ('henok_a',  'henok.alemu@akibatech.dev',    'Henok Alemu',    'author', FALSE);
 
--- ------------------------------------------------------------
+
 -- Categories (ids 1-7)
--- ------------------------------------------------------------
+
 INSERT INTO categories (name, description) VALUES
     ('Python Programming',      'Core Python language features, tooling and standard library.'),
     ('Django Development',      'Building web applications with the Django framework.'),
@@ -29,9 +28,8 @@ INSERT INTO categories (name, description) VALUES
     ('Security & Authentication','Passwords, tokens and securing applications.'),
     ('Testing',                 'Unit, integration and framework-specific testing guides.');
 
--- ------------------------------------------------------------
 -- Tags (ids 1-12)
--- ------------------------------------------------------------
+
 INSERT INTO tags (name) VALUES
     ('python'),          -- 1
     ('django'),          -- 2
@@ -46,10 +44,9 @@ INSERT INTO tags (name) VALUES
     ('orm'),             -- 11
     ('deployment');      -- 12
 
--- ------------------------------------------------------------
 -- Documents (ids 1-24)
 -- columns: title, content, status, view_count, author_id, category_id
--- ------------------------------------------------------------
+
 INSERT INTO documents (title, content, status, view_count, author_id, category_id) VALUES
  ('Python Virtual Environments Explained',
   'A virtual environment isolates project dependencies. Create one with python -m venv venv, activate it, and install packages with pip so projects never conflict.',
@@ -124,9 +121,8 @@ INSERT INTO documents (title, content, status, view_count, author_id, category_i
   'Django ships with a test runner and a test client. Use TestCase for database tests and APIClient to exercise endpoints end to end.',
   'draft', 205, 4, 7);
 
--- ------------------------------------------------------------
 -- Document-tag links
--- ------------------------------------------------------------
+
 INSERT INTO document_tags (document_id, tag_id) VALUES
     (1, 1),  (1, 10),
     (2, 1),  (2, 10), (2, 9),
