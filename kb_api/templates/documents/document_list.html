@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Documents - {{ mode }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+    th { background: #f3f3f3; }
+  </style>
+</head>
+<body>
+  <h1>Documents &mdash; {{ mode }}</h1>
+  <p>
+    <a href="{% url 'documents:list_unoptimized' %}">Unoptimized</a> |
+    <a href="{% url 'documents:list_optimized' %}">Optimized</a>
+  </p>
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>Category</th><th>Tags</th></tr>
+    </thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td>{{ doc.title }}</td>
+        <td>{{ doc.author.username }}</td>
+        <td>{{ doc.category.name|default:"-" }}</td>
+        <td>{% for tag in doc.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
