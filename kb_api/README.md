@@ -10,7 +10,7 @@ Week 2 project: Django + PostgreSQL knowledge base with models, admin, seeding, 
 ## Setup
 
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/abraham-takale/akibatech-backend-/tree/main/kb_api>
 cd kb_api
 python -m venv venv
 source venv/bin/activate        # Windows (PowerShell): .\venv\Scripts\Activate.ps1
