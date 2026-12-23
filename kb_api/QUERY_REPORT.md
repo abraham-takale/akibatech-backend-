@@ -6,7 +6,7 @@ Both views list the first 100 documents and, for each one, show the author, the 
 
 | Implementation       | Query Count |
 |----------------------|-------------|
-| Without optimization | 285         |
+| Without optimization | 284         |
 | With optimization    | 2           |
 
 ## Why the number changed
@@ -15,10 +15,11 @@ Both views list the first 100 documents and, for each one, show the author, the 
 objects lazily, so each time the template touches a relation it runs another query for that row:
 
 - `doc.author.username` -> 1 query per document (100)
-- `doc.category.name` -> 1 query per document that has a category (84 here; uncategorized ones need none)
+- `doc.category.name` -> 1 query per document that has a category (83 here; uncategorized ones need none)
 - `doc.tags.all` -> 1 query per document (100)
 
-Total: 1 + 100 + 84 + 100 = **285**. The count grows with the number of rows (N), hence "N+1".
+Total: 1 + 100 + 83 + 100 = **284**
+The count grows with the number of rows (N), hence "N+1".
 
 **With optimization:**
 
