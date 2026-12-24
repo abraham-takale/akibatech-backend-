@@ -13,7 +13,7 @@ Week 2 project: Django + PostgreSQL knowledge base with models, admin, seeding, 
 git clone <https://github.com/abraham-takale/akibatech-backend-/tree/main/kb_api>
 cd kb_api
 python -m venv venv
-source venv/bin/activate        # Windows (PowerShell): .\venv\Scripts\Activate.ps1
+source venv/bin/activate        
 pip install -r requirements.txt
 ```
 
@@ -38,7 +38,7 @@ Edit `.env` with your own values (`DJANGO_SECRET_KEY`, `DB_NAME`, `DB_USER`, `DB
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
-python manage.py seed_data          # 5 categories, 10 tags, 6 authors, 1000 documents
+python manage.py seed_data          
 python manage.py runserver
 ```
 
